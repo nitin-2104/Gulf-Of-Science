@@ -159,7 +159,17 @@ a {
   color: var(--brown);
 }
 
-/* Navbar Button */
+/* Navbar Button & Square Dropdown */
+
+.nav-cta-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-square-menu {
+  display: none;
+}
 
 .nav-button,
 .primary-button,
@@ -189,6 +199,10 @@ a {
 }
 
 @media (max-width: 768px) {
+  .navbar {
+    padding: 8px 16px;
+  }
+
   .navbar.is-scrolled {
     top: 8px;
     left: 12px;
@@ -196,12 +210,77 @@ a {
     padding: 6px 16px;
     border-radius: 28px;
   }
+
+  .nav-links {
+    display: none !important;
+  }
+
+  .brand {
+    gap: 10px;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+  }
+
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .navbar.is-scrolled .brand-logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brand small {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-top: 2px;
+  }
+
+  .nav-button {
+    padding: 10px 14px;
+    font-size: 13px;
+    gap: 6px;
+    border-radius: 18px;
+    white-space: nowrap;
+  }
+
+  .mobile-square-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 148px;
+    min-height: 148px;
+    padding: 10px;
+    background: var(--cream-light);
+    border: 1px solid rgba(23, 45, 64, 0.14);
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(23, 45, 64, 0.16);
+    z-index: 1200;
+  }
+
+  .mobile-square-menu a {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-square-menu a:hover {
+    background: rgba(23, 45, 64, 0.06);
+    color: var(--brown);
+  }
 }
 
 /* ========================================
    3. NAVBAR END
 ======================================== */
-
 
 /* ========================================
    4. HERO SECTION START
@@ -389,7 +468,7 @@ a {
   isolation: isolate;
 }
 
-/* Boy Character */
+/* Group of  Character */
 
 .hero-character {
   width: 100%;
@@ -674,55 +753,6 @@ a {
   color: var(--muted);
 }
 
-
-/* ========================================
-   MOBILE RESPONSIVE
-======================================== */
-
-@media (max-width: 700px) {
-
-  /* Keep labels stationary on smaller screens */
-
-  .hero-visual .floating-note {
-    animation: none;
-    transform: none;
-  }
-
-  .hero-visual .note-one {
-    top: 5px;
-    left: 0;
-    right: auto;
-    bottom: auto;
-  }
-
-  .hero-visual .note-two {
-    top: 55px;
-    left: auto;
-    right: 0;
-    bottom: auto;
-  }
-
-  .hero-visual .note-three {
-    top: auto;
-    left: 0;
-    right: auto;
-    bottom: 70px;
-  }
-
-  .hero-visual .note-four {
-    top: auto;
-    left: auto;
-    right: 0;
-    bottom: 25px;
-  }
-
-  .hero-visual .note-five {
-    top: 105px;
-    left: 0;
-    right: auto;
-    bottom: auto;
-  }
-}
 
 
 /* ==============REDUCED MOTION ACCESSIBILITY===================== */
@@ -1046,6 +1076,44 @@ a {
   bottom: auto;
   text-align: left;
 }
+
+/*============scrolling part mobile view========*/
+@media (max-width: 768px) {
+  .science-topic,
+  .science-topic.topic-left,
+  .science-topic.topic-right,
+  .science-topic.topic-left-bottom,
+  .science-topic.topic-right-bottom {
+    top: auto;
+    bottom: 295px; 
+    left: 50px;
+    right: 20px;
+    width: auto;
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .science-topic span {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+  }
+
+  .science-topic strong {
+    font-size: 28px;
+    line-height: 1.15;
+  }
+
+  .science-topic small {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 320px;
+  }
+}
+
+
+
 
 /* ========================================
    5.8 SCROLL COUNTER
@@ -1506,11 +1574,24 @@ a {
 }
 
 @media (max-width: 960px) {
+  .classes-section {
+    padding: 56px 20px 72px;
+  }
+
   .classes-section .section-heading,
   .classes-stage {
     grid-template-columns: 1fr;
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .classes-section .section-heading {
+    margin-bottom: 28px;
+  }
+
+  /* Mobile view mein female teacher aur uska shadow hide */
+  .classes-mentor-zone {
+    display: none;
   }
 
   .class-grid {
@@ -1525,7 +1606,6 @@ a {
     height: 124px;
   }
 }
-
 
 
 /* ========================================
@@ -1794,13 +1874,13 @@ a {
 
 @media (max-width: 900px) {
   .resources-scroll-track {
-    min-height: 185vh;
+    min-height: auto;
   }
 
   .resources-section {
     grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 72px 6%;
+    gap: 28px;
+    padding: 56px 6%;
   }
 
   .resources-rope-layer {
@@ -1808,12 +1888,11 @@ a {
   }
 
   .resources-character-box {
-    width: 195px;
-    margin: 0 auto;
+    display: none !important;
   }
 
   .resources-rope-enabled .resource-grid {
-    transform: translateY(calc((1 - var(--pull-p)) * 50px));
+    transform: none;
   }
 }
 
@@ -2419,7 +2498,7 @@ a {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1550px; /* wrapper ki width thodi kam aur centered */
+  max-width: 1550px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -2613,33 +2692,43 @@ a {
 
 @media (max-width: 700px) {
   .testimonials-section {
-    padding: 75px 0;
+    padding: 56px 0;
+    overflow-x: hidden;
   }
 
   .testimonials-marquee-wrapper {
-    max-width: 94%;
-  }
-
-  .testimonial-card {
-    width: 310px;
-    padding: 20px;
-  }
-
-  .testimonials-marquee-wrapper {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    overflow: hidden;
     -webkit-mask-image: linear-gradient(
       to right,
       transparent 0%,
-      black 3%,
-      black 97%,
+      black 5%,
+      black 95%,
       transparent 100%
     );
     mask-image: linear-gradient(
       to right,
       transparent 0%,
-      black 3%,
-      black 97%,
+      black 5%,
+      black 95%,
       transparent 100%
     );
+  }
+
+  .testimonial-card {
+    width: min(290px, 84vw);
+    min-width: 0;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .testimonial-card p,
+  .testimonial-card small {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    word-break: break-word;
   }
 }
 
