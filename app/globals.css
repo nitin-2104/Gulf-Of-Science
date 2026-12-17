@@ -766,6 +766,83 @@ a {
 
 }
 
+/* ========================================
+   MOBILE ORBIT RADIUS & BADGE SIZE FIX
+======================================== */
+@media (max-width: 768px) {
+  .hero-visual .floating-note {
+    font-size: 10px;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
+  .hero-visual .note-one {
+    animation: mobileOrbitOne 24s linear infinite;
+  }
+
+  .hero-visual .note-two {
+    animation: mobileOrbitTwo 30s linear infinite;
+  }
+
+  .hero-visual .note-three {
+    animation: mobileOrbitThree 27s linear infinite;
+  }
+
+  .hero-visual .note-four {
+    animation: mobileOrbitFour 32s linear infinite;
+  }
+
+  .hero-visual .note-five {
+    animation: mobileOrbitFive 34s linear infinite;
+  }
+}
+
+@keyframes mobileOrbitOne {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg) translateX(120px) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) translateX(120px) rotate(-360deg);
+  }
+}
+
+@keyframes mobileOrbitTwo {
+  from {
+    transform: translate(-50%, -50%) rotate(72deg) translateX(115px) rotate(-72deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(432deg) translateX(115px) rotate(-432deg);
+  }
+}
+
+@keyframes mobileOrbitThree {
+  from {
+    transform: translate(-50%, -50%) rotate(144deg) translateX(125px) rotate(-144deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(504deg) translateX(125px) rotate(-504deg);
+  }
+}
+
+@keyframes mobileOrbitFour {
+  from {
+    transform: translate(-50%, -50%) rotate(216deg) translateX(110px) rotate(-216deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(576deg) translateX(110px) rotate(-576deg);
+  }
+}
+
+@keyframes mobileOrbitFive {
+  from {
+    transform: translate(-50%, -50%) rotate(288deg) translateX(122px) rotate(-288deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(648deg) translateX(122px) rotate(-648deg);
+  }
+}
+
+
 /*=======================================
          4. HERO SECTION END
 ========================================*/
@@ -1085,7 +1162,7 @@ a {
   .science-topic.topic-left-bottom,
   .science-topic.topic-right-bottom {
     top: auto;
-    bottom: 295px; 
+    bottom: -30px; 
     left: 50px;
     right: 20px;
     width: auto;
@@ -1110,6 +1187,24 @@ a {
     line-height: 1.5;
     max-width: 320px;
   }
+
+  .science-scroll-counter {
+    position: absolute;
+    right: 50%;
+    top: 450px;
+    bottom: 0;
+    transform: translateX(50%);
+    color: rgba(245, 240, 231, 0.55);
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .science-scroll-counter strong {
+    color: #d5b17b;
+    font-size: 25px;
+  }
+
+
 }
 
 
@@ -3015,6 +3110,37 @@ a {
   }
   100% {
     transform: rotate(4deg);
+  }
+}
+
+/* ========================================
+   MOBILE VIEW VIDEO + TESTIMONIALS + THREAD FIX
+======================================== */
+@media (max-width: 768px) {
+  .video-testimonials-band {
+    background: var(--navy-dark, #172d40);
+  }
+
+  .video-testimonials-band .video-section {
+    padding: 72px 16px 40px;
+  }
+
+  .video-testimonials-band .testimonials-section {
+    padding: 36px 12px 72px;
+  }
+
+  .glowing-thread-container {
+    opacity: 0.75;
+    z-index: 1;
+  }
+
+  .glowing-thread-svg {
+    transform: scale(0.72);
+    transform-origin: top right;
+  }
+
+  .main-thread {
+    filter: drop-shadow(0 0 8px rgba(213, 177, 123, 0.55));
   }
 }
 
